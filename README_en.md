@@ -7,7 +7,8 @@
 
 | Episode | Folder | Contents |
 |----|------|------|
-| 1 | [01_setup](01_setup/README_en.md) | What is written and what you see (layer, Stage) · Isaac Sim install commands |
+| Setup | [01_setup](01_setup/README_en.md) | Isaac Sim 5.1 install commands |
+| 1 | [02_layer_stage](02_layer_stage/README_en.md) | What is written and what you see (layer, Stage) |
 
 - Reference environment: Ubuntu 24.04 · NVIDIA driver 580 or higher · RTX GPU · Isaac Sim 5.1
 - This repository is a work in progress. Folders are added as episodes are finished.
