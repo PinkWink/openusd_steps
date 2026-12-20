@@ -1,0 +1,99 @@
+$ ~/isaacsim/python.sh build.py
+[cup.usda 의 내용]
+#usda 1.0
+(
+    defaultPrim = "Cup"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Cup" (
+    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    variants = {
+        string color = "pink"
+    }
+    prepend variantSets = "color"
+)
+{
+    float physics:mass = 0.1
+
+    def Cylinder "body" (
+        prepend apiSchemas = ["PhysicsCollisionAPI"]
+    )
+    {
+        uniform token axis = "Z"
+        double height = 0.09
+        double radius = 0.03
+        double3 xformOp:translate = (0, 0, 0.045)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+    variantSet "color" = {
+        "blue" {
+            over "body"
+            {
+                color3f[] primvars:displayColor = [(0.06, 0.13, 0.43)]
+            }
+
+        }
+        "pink" {
+            over "body"
+            {
+                color3f[] primvars:displayColor = [(0.74, 0.15, 0.39)]
+            }
+
+        }
+        "yellow" {
+            over "body"
+            {
+                color3f[] primvars:displayColor = [(0.89, 0.55, 0.04)]
+            }
+
+        }
+    }
+}
+
+[rearrange.usda 의 내용]
+#usda 1.0
+
+over "World"
+{
+    over "Cups"
+    {
+        over "cup_blue" (
+            variants = {
+                string color = "yellow"
+            }
+        )
+        {
+            double3 xformOp:translate = (0, 0.1, 0.76)
+        }
+    }
+}
+
+[Stage 의 Prim]
+    World          Xform
+        Cups           Scope
+            cup_blue       Xform  ← 다른 파일에서 옴
+                body           Cylinder
+            cup_pink       Xform  ← 다른 파일에서 옴
+                body           Cylinder
+            cup_yellow     Xform  ← 다른 파일에서 옴
+                body           Cylinder
+        Sky            DomeLight
+        Sun            DistantLight
+        Floor          Cube
+        Stand          Cube
+        PhysicsScene   PhysicsScene
+
+[top.usda 의 내용]
+#usda 1.0
+(
+    metersPerUnit = 1
+    subLayers = [
+        @./scene.usda@,
+        @./rearrange.usda@
+    ]
+    upAxis = "Z"
+)
+
+[사진] /home/student/usd_steps/scene.png

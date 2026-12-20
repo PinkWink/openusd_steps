@@ -1,0 +1,10 @@
+#usda 1.0
+(
+    metersPerUnit = 1
+    subLayers = [
+        @./scene.usda@,
+        @./rearrange.usda@
+    ]
+    upAxis = "Z"
+)
+

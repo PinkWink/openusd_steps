@@ -12,6 +12,7 @@
 | 2 | [03_prim_tree](03_prim_tree/) | 장면은 tree 다 (Prim · tree · path · type) |
 | 3 | [04_values](04_values/) | 값은 어디에 사는가 (attribute · API schema · relationship · metadata) |
 | 4 | [05_reference](05_reference/) | 파일을 가져다 쓰기 (reference · defaultPrim · Variant) |
+| 5 | [06_opinions](06_opinions/) | 값이 겹치면 누가 이기나 (opinion · over · sublayer · LIVERPS) |
 
 - 기준 환경: Ubuntu 24.04 · NVIDIA 드라이버 580 이상 · RTX 계열 GPU · Isaac Sim 5.1
 - 준비 중인 저장소임. 편이 완성되는 대로 폴더를 더함.

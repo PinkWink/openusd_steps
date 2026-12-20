@@ -1,0 +1,33 @@
+"""Building OpenUSD from scratch - the frame.  Run: ~/isaacsim/python.sh build.py [--play 2] [--noload] [--gui]
+At each step, add a few lines at "add here" in the middle and run it again."""
+import os
+import sys
+
+from isaacsim import SimulationApp
+app = SimulationApp({"headless": "--gui" not in sys.argv})
+
+from pxr import Gf, Sdf, Usd, UsdGeom, UsdLux, UsdPhysics
+import usd_tools as tools
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+path = os.path.join(HERE, "scene.usda")
+stage = Usd.Stage.CreateNew(path)                          # an empty Stage = one empty file
+UsdGeom.SetStageUpAxis(stage, UsdGeom.Tokens.z)            # up = z
+UsdGeom.SetStageMetersPerUnit(stage, 1.0)                  # unit = meter
+
+# ===== add here =====
+
+# ===== up to here =====
+
+stage.Save()
+tools.tree(stage)
+tools.text(path)
+tools.photo(app, path, os.path.join(HERE, "scene.png"))
+if "--noload" in sys.argv:                                 # how it looks when opened without loading payloads
+    tools.photo(app, path, os.path.join(HERE, "noload.png"), load=False)
+if "--play" in sys.argv:
+    tools.play(app, path, float(sys.argv[sys.argv.index("--play") + 1]))
+if "--gui" in sys.argv:
+    while app.is_running():
+        app.update()
+app.close()
