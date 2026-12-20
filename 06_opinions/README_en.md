@@ -1,4 +1,4 @@
-# Episode 5. When Values Overlap, Who Wins? (opinion, over, sublayer, LIVERPS) — practice files and commands
+# Episode 5. When Values Overlap, Which One Wins? (opinion, over, sublayer, LIVERPS) — practice files and commands
 
 [한국어](README.md)
 

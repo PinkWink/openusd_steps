@@ -1,4 +1,4 @@
-# Episode 6. Deferring, and Seeing the Whole (payload, Flatten) — practice files and commands
+# Episode 6. Loading Later, and Looking at the Whole (payload, Flatten) — practice files and commands
 
 [한국어](README.md)
 
