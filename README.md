@@ -9,6 +9,7 @@
 |----|------|------|
 | 준비 | [01_setup](01_setup/) | Isaac Sim 5.1 설치 명령 |
 | 1 | [02_layer_stage](02_layer_stage/) | 적힌 것과 보이는 것 (layer · Stage) |
+| 2 | [03_prim_tree](03_prim_tree/) | 장면은 tree 다 (Prim · tree · path · type) |
 
 - 기준 환경: Ubuntu 24.04 · NVIDIA 드라이버 580 이상 · RTX 계열 GPU · Isaac Sim 5.1
 - 준비 중인 저장소임. 편이 완성되는 대로 폴더를 더함.

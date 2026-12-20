@@ -1,0 +1,32 @@
+"""OpenUSD 를 처음부터 쌓아 보기 — 틀.  실행: ~/isaacsim/python.sh build.py [--play 2] [--noload] [--gui]
+가운데 "여기에 더함" 자리에 단계마다 몇 줄씩 더하고 다시 실행함."""
+import os
+import sys
+
+from isaacsim import SimulationApp
+app = SimulationApp({"headless": "--gui" not in sys.argv})
+
+from pxr import Gf, Sdf, Usd, UsdGeom, UsdLux, UsdPhysics
+import usd_tools as tools
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+path = os.path.join(HERE, "scene.usda")
+stage = Usd.Stage.CreateNew(path)                          # 빈 Stage = 빈 파일 하나
+UsdGeom.SetStageUpAxis(stage, UsdGeom.Tokens.z)            # 위쪽 = z
+UsdGeom.SetStageMetersPerUnit(stage, 1.0)                  # 단위 = 미터
+
+# ===== 여기에 더함 =====
+# ===== 여기까지 =====
+
+stage.Save()
+tools.tree(stage)
+tools.text(path)
+tools.photo(app, path, os.path.join(HERE, "scene.png"))
+if "--noload" in sys.argv:                                 # payload 를 불러오지 않고 연 모습
+    tools.photo(app, path, os.path.join(HERE, "noload.png"), load=False)
+if "--play" in sys.argv:
+    tools.play(app, path, float(sys.argv[sys.argv.index("--play") + 1]))
+if "--gui" in sys.argv:
+    while app.is_running():
+        app.update()
+app.close()

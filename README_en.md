@@ -9,6 +9,7 @@
 |----|------|------|
 | Setup | [01_setup](01_setup/README_en.md) | Isaac Sim 5.1 install commands |
 | 1 | [02_layer_stage](02_layer_stage/README_en.md) | What is written and what you see (layer, Stage) |
+| 2 | [03_prim_tree](03_prim_tree/README_en.md) | A scene is a tree (Prim, tree, path, type) |
 
 - Reference environment: Ubuntu 24.04 · NVIDIA driver 580 or higher · RTX GPU · Isaac Sim 5.1
 - This repository is a work in progress. Folders are added as episodes are finished.

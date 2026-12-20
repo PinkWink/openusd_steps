@@ -1,0 +1,30 @@
+$ ~/isaacsim/python.sh build.py
+[Prims on the Stage]
+    World          Xform
+        Sky            DomeLight
+        Sun            DistantLight
+
+[contents of scene.usda]
+#usda 1.0
+(
+    defaultPrim = "World"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "World"
+{
+    def DomeLight "Sky"
+    {
+        float inputs:intensity = 250
+    }
+
+    def DistantLight "Sun"
+    {
+        float inputs:intensity = 800
+        float3 xformOp:rotateXYZ = (50, 0, 30)
+        uniform token[] xformOpOrder = ["xformOp:rotateXYZ"]
+    }
+}
+
+[picture] /home/student/usd_steps/scene.png

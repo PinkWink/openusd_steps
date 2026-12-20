@@ -1,0 +1,11 @@
+$ ~/isaacsim/python.sh build.py
+[Prims on the Stage]
+
+[contents of scene.usda]
+#usda 1.0
+(
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+[picture] /home/student/usd_steps/scene.png

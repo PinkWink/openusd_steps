@@ -1,0 +1,48 @@
+$ ~/isaacsim/python.sh build.py
+[Prims on the Stage]
+    World          Xform
+        Sky            DomeLight
+        Sun            DistantLight
+        Floor          Cube
+        Stand          Cube
+
+[contents of scene.usda]
+#usda 1.0
+(
+    defaultPrim = "World"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "World"
+{
+    def DomeLight "Sky"
+    {
+        float inputs:intensity = 250
+    }
+
+    def DistantLight "Sun"
+    {
+        float inputs:intensity = 800
+        float3 xformOp:rotateXYZ = (50, 0, 30)
+        uniform token[] xformOpOrder = ["xformOp:rotateXYZ"]
+    }
+
+    def Cube "Floor"
+    {
+        double size = 1
+        float3 xformOp:scale = (4, 4, 0.1)
+        double3 xformOp:translate = (0, 0, -0.05)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+
+    def Cube "Stand"
+    {
+        double size = 1
+        float3 xformOp:scale = (0.6, 0.4, 0.75)
+        double3 xformOp:translate = (0, 0, 0.375)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+}
+
+[picture] /home/student/usd_steps/scene.png

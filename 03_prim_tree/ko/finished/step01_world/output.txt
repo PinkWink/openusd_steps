@@ -1,0 +1,17 @@
+$ ~/isaacsim/python.sh build.py
+[Stage 의 Prim]
+    World          Xform
+
+[scene.usda 의 내용]
+#usda 1.0
+(
+    defaultPrim = "World"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "World"
+{
+}
+
+[사진] /home/student/usd_steps/scene.png
