@@ -1,0 +1,6 @@
+# build.py · flat.py 를 실행하면 생기는 파일
+/ko/*.usda
+/ko/*.png
+/en/*.usda
+/en/*.png
+__pycache__/

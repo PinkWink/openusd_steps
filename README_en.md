@@ -13,6 +13,7 @@
 | 3 | [04_values](04_values/README_en.md) | Where do values live? (attribute, API schema, relationship, metadata) |
 | 4 | [05_reference](05_reference/README_en.md) | Using a file from another file (reference, defaultPrim, Variant) |
 | 5 | [06_opinions](06_opinions/README_en.md) | When values overlap, who wins? (opinion, over, sublayer, LIVERPS) |
+| 6 | [07_payload_flatten](07_payload_flatten/README_en.md) | Deferring, and seeing the whole (payload, Flatten) |
 
 - Reference environment: Ubuntu 24.04 · NVIDIA driver 580 or higher · RTX GPU · Isaac Sim 5.1
-- This repository is a work in progress. Folders are added as episodes are finished.
+- The practice files for all six episodes are here.

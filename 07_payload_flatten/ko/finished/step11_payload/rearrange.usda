@@ -1,0 +1,17 @@
+#usda 1.0
+
+over "World"
+{
+    over "Cups"
+    {
+        over "cup_blue" (
+            variants = {
+                string color = "yellow"
+            }
+        )
+        {
+            double3 xformOp:translate = (0, 0.1, 0.76)
+        }
+    }
+}
+
