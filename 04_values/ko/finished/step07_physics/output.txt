@@ -1,0 +1,76 @@
+$ ~/isaacsim/python.sh build.py --play 2
+[Stage 의 Prim]
+    World          Xform
+        Sky            DomeLight
+        Sun            DistantLight
+        Floor          Cube
+        Stand          Cube
+        Cup            Cylinder
+        PhysicsScene   PhysicsScene
+
+[scene.usda 의 내용]
+#usda 1.0
+(
+    defaultPrim = "World"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "World"
+{
+    def DomeLight "Sky"
+    {
+        float inputs:intensity = 250
+    }
+
+    def DistantLight "Sun"
+    {
+        float inputs:intensity = 800
+        float3 xformOp:rotateXYZ = (50, 0, 30)
+        uniform token[] xformOpOrder = ["xformOp:rotateXYZ"]
+    }
+
+    def Cube "Floor" (
+        prepend apiSchemas = ["PhysicsCollisionAPI"]
+    )
+    {
+        color3f[] primvars:displayColor = [(0.45, 0.45, 0.45)]
+        double size = 1
+        float3 xformOp:scale = (4, 4, 0.1)
+        double3 xformOp:translate = (0, 0, -0.05)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+
+    def Cube "Stand" (
+        prepend apiSchemas = ["PhysicsCollisionAPI"]
+    )
+    {
+        color3f[] primvars:displayColor = [(0.74, 0.15, 0.39)]
+        double size = 1
+        float3 xformOp:scale = (0.6, 0.4, 0.75)
+        double3 xformOp:translate = (0, 0, 0.375)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+
+    def Cylinder "Cup" (
+        prepend apiSchemas = ["PhysicsCollisionAPI", "PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+    )
+    {
+        uniform token axis = "Z"
+        double height = 0.09
+        float physics:mass = 0.1
+        color3f[] primvars:displayColor = [(0.06, 0.13, 0.43)]
+        double radius = 0.03
+        double3 xformOp:translate = (0, 0, 0.895)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+
+    def PhysicsScene "PhysicsScene"
+    {
+    }
+}
+
+[사진] /home/student/usd_steps/scene.png
+
+[물리 2초]  처음: Cup 0.895 m
+             2초 뒤: Cup 0.795 m
