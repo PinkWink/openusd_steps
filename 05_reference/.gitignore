@@ -1,0 +1,8 @@
+# build.py 를 실행하면 생기는 파일
+/ko/scene.usda
+/ko/scene.png
+/ko/cup.usda
+/en/scene.usda
+/en/scene.png
+/en/cup.usda
+__pycache__/

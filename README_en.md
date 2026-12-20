@@ -11,6 +11,7 @@
 | 1 | [02_layer_stage](02_layer_stage/README_en.md) | What is written and what you see (layer, Stage) |
 | 2 | [03_prim_tree](03_prim_tree/README_en.md) | A scene is a tree (Prim, tree, path, type) |
 | 3 | [04_values](04_values/README_en.md) | Where do values live? (attribute, API schema, relationship, metadata) |
+| 4 | [05_reference](05_reference/README_en.md) | Using a file from another file (reference, defaultPrim, Variant) |
 
 - Reference environment: Ubuntu 24.04 · NVIDIA driver 580 or higher · RTX GPU · Isaac Sim 5.1
 - This repository is a work in progress. Folders are added as episodes are finished.

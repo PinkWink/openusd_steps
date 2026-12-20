@@ -1,0 +1,26 @@
+#usda 1.0
+(
+    defaultPrim = "Cup"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Cup" (
+    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+)
+{
+    float physics:mass = 0.1
+
+    def Cylinder "body" (
+        prepend apiSchemas = ["PhysicsCollisionAPI"]
+    )
+    {
+        uniform token axis = "Z"
+        double height = 0.09
+        color3f[] primvars:displayColor = [(0.06, 0.13, 0.43)]
+        double radius = 0.03
+        double3 xformOp:translate = (0, 0, 0.045)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+}
+

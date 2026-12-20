@@ -1,0 +1,50 @@
+# World, lights, floor (as built before)
+world = UsdGeom.Xform.Define(stage, "/World")                # Create > Xform
+stage.SetDefaultPrim(world.GetPrim())                       # the default Prim of this file
+dome = UsdLux.DomeLight.Define(stage, "/World/Sky")           # Create > Light > Dome Light
+dome.CreateIntensityAttr(250.0)
+sun = UsdLux.DistantLight.Define(stage, "/World/Sun")        # Create > Light > Distant Light
+sun.CreateIntensityAttr(800.0)
+UsdGeom.XformCommonAPI(sun).SetRotate((50.0, 0.0, 30.0))     # the Rotate field in Property
+floor = UsdGeom.Cube.Define(stage, "/World/Floor")           # Create > Shape > Cube
+floor.CreateSizeAttr(1.0)                                    # a box with 1 m sides
+UsdGeom.XformCommonAPI(floor).SetScale((4.0, 4.0, 0.1))      # the Scale field in Property: 4 m x 4 m x 10 cm
+UsdGeom.XformCommonAPI(floor).SetTranslate((0.0, 0.0, -0.05))   # the Translate field: the top face is at z = 0
+floor.CreateDisplayColorAttr([Gf.Vec3f(0.45, 0.45, 0.45)])
+
+# drinks stand (as built before)
+stand = UsdGeom.Cube.Define(stage, "/World/Stand")           # Create > Shape > Cube
+stand.CreateSizeAttr(1.0)
+UsdGeom.XformCommonAPI(stand).SetScale((0.6, 0.4, 0.75))     # 60 cm wide, 40 cm deep, 75 cm high
+UsdGeom.XformCommonAPI(stand).SetTranslate((0.0, 0.0, 0.375))   # the center is at half the height
+stand.CreateDisplayColorAttr([Gf.Vec3f(0.74, 0.15, 0.39)])
+
+# physics: one scene; the floor and the stand only collide
+UsdPhysics.Scene.Define(stage, "/World/PhysicsScene")
+for shape in (floor, stand):
+    UsdPhysics.CollisionAPI.Apply(shape.GetPrim())
+
+# a file with only the cup: cup.usda
+part = Usd.Stage.CreateNew(os.path.join(HERE, "cup.usda"))
+UsdGeom.SetStageUpAxis(part, UsdGeom.Tokens.z)
+UsdGeom.SetStageMetersPerUnit(part, 1.0)
+cup = UsdGeom.Xform.Define(part, "/Cup")
+part.SetDefaultPrim(cup.GetPrim())                           # the Prim that the referencing side receives
+body = UsdGeom.Cylinder.Define(part, "/Cup/body")
+body.CreateRadiusAttr(0.03)
+body.CreateHeightAttr(0.09)
+body.CreateAxisAttr("Z")
+UsdGeom.XformCommonAPI(body).SetTranslate((0.0, 0.0, 0.045))   # the bottom of the cup is at z = 0
+body.CreateDisplayColorAttr([Gf.Vec3f(0.06, 0.13, 0.43)])     # blue
+UsdPhysics.RigidBodyAPI.Apply(cup.GetPrim())
+UsdPhysics.MassAPI.Apply(cup.GetPrim()).CreateMassAttr(0.1)
+UsdPhysics.CollisionAPI.Apply(body.GetPrim())
+part.Save()
+tools.text(os.path.join(HERE, "cup.usda"))
+
+# three cups: bring in the same file three times
+UsdGeom.Scope.Define(stage, "/World/Cups")
+for name, x in (("cup_pink", -0.15), ("cup_blue", 0.0), ("cup_yellow", 0.15)):
+    one = UsdGeom.Xform.Define(stage, f"/World/Cups/{name}")
+    one.GetPrim().GetReferences().AddReference("./cup.usda")   # Add > Reference
+    UsdGeom.XformCommonAPI(one).SetTranslate((x, 0.0, 0.76))   # 1 cm above the top

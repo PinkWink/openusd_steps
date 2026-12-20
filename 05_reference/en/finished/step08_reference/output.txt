@@ -1,0 +1,123 @@
+$ ~/isaacsim/python.sh build.py --play 2
+[contents of cup.usda]
+#usda 1.0
+(
+    defaultPrim = "Cup"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Cup" (
+    prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+)
+{
+    float physics:mass = 0.1
+
+    def Cylinder "body" (
+        prepend apiSchemas = ["PhysicsCollisionAPI"]
+    )
+    {
+        uniform token axis = "Z"
+        double height = 0.09
+        color3f[] primvars:displayColor = [(0.06, 0.13, 0.43)]
+        double radius = 0.03
+        double3 xformOp:translate = (0, 0, 0.045)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+}
+
+[Prims on the Stage]
+    World          Xform
+        Sky            DomeLight
+        Sun            DistantLight
+        Floor          Cube
+        Stand          Cube
+        PhysicsScene   PhysicsScene
+        Cups           Scope
+            cup_pink       Xform  <- from another file
+                body           Cylinder
+            cup_blue       Xform  <- from another file
+                body           Cylinder
+            cup_yellow     Xform  <- from another file
+                body           Cylinder
+
+[contents of scene.usda]
+#usda 1.0
+(
+    defaultPrim = "World"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "World"
+{
+    def DomeLight "Sky"
+    {
+        float inputs:intensity = 250
+    }
+
+    def DistantLight "Sun"
+    {
+        float inputs:intensity = 800
+        float3 xformOp:rotateXYZ = (50, 0, 30)
+        uniform token[] xformOpOrder = ["xformOp:rotateXYZ"]
+    }
+
+    def Cube "Floor" (
+        prepend apiSchemas = ["PhysicsCollisionAPI"]
+    )
+    {
+        color3f[] primvars:displayColor = [(0.45, 0.45, 0.45)]
+        double size = 1
+        float3 xformOp:scale = (4, 4, 0.1)
+        double3 xformOp:translate = (0, 0, -0.05)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+
+    def Cube "Stand" (
+        prepend apiSchemas = ["PhysicsCollisionAPI"]
+    )
+    {
+        color3f[] primvars:displayColor = [(0.74, 0.15, 0.39)]
+        double size = 1
+        float3 xformOp:scale = (0.6, 0.4, 0.75)
+        double3 xformOp:translate = (0, 0, 0.375)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+
+    def PhysicsScene "PhysicsScene"
+    {
+    }
+
+    def Scope "Cups"
+    {
+        def Xform "cup_pink" (
+            prepend references = @./cup.usda@
+        )
+        {
+            double3 xformOp:translate = (-0.15, 0, 0.76)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "cup_blue" (
+            prepend references = @./cup.usda@
+        )
+        {
+            double3 xformOp:translate = (0, 0, 0.76)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "cup_yellow" (
+            prepend references = @./cup.usda@
+        )
+        {
+            double3 xformOp:translate = (0.15, 0, 0.76)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+}
+
+[picture] /home/student/usd_steps/scene.png
+
+[physics 2 s]  start: cup_pink 0.760 m,  cup_blue 0.760 m,  cup_yellow 0.760 m
+            after 2 s: cup_pink 0.750 m,  cup_blue 0.750 m,  cup_yellow 0.750 m
